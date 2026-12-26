@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Remove this line when you want search engines to index the page -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Starkhalt — Download for Windows</title>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <style>
+    @font-face {
+      font-family: 'MedievalSharp';
+      src: url('assets/MedievalSharp.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --ink: #2b1d14;
+      --wood-900: #1a110a;
+      --wood-800: #26180f;
+      --wood-700: #352316;
+      --wood-600: #4a301e;
+      --brass: #c9a24a;
+      --brass-light: #e8c873;
+      --brass-dark: #8a6a2a;
+      --parchment: #eadbb6;
+      --parchment-light: #f6ecd2;
+      --cream: #f3e7cc;
+      --font-display: 'MedievalSharp', Georgia, 'Times New Roman', serif;
+      --font-read: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+      --grain: repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 2px, transparent 2px 9px, rgba(0,0,0,.07) 9px 11px, transparent 11px 23px);
+      --parchment-tex: radial-gradient(ellipse at 20% 15%, rgba(255,255,255,.45), transparent 55%), radial-gradient(ellipse at 85% 90%, rgba(120,80,30,.18), transparent 60%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--wood-900);
+      background-image: var(--grain);
+      color: var(--cream);
+      font-family: var(--font-read);
+      line-height: 1.55;
+    }
+
+    /* Hero banner with real title artwork */
+    .hero {
+      position: relative;
+      min-height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.25rem 3.25rem;
+      background:
+        linear-gradient(180deg, rgba(20, 12, 7, 0.52) 0%, rgba(20, 12, 7, 0.72) 65%, var(--wood-900) 100%),
+        url('assets/title.png') center/cover no-repeat;
+      border-bottom: 3px solid var(--brass-dark);
+    }
+
+    .hero-card {
+      max-width: 720px;
+      width: 100%;
+      text-align: center;
+      padding: 2.2rem 2.25rem 2.4rem;
+      background-color: rgba(38, 24, 15, 0.9);
+      background-image: var(--grain), linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.28));
+      border: 3px solid var(--brass-dark);
+      border-radius: 10px;
+      box-shadow: 0 0 0 4px var(--wood-900), inset 0 0 0 1px rgba(232,200,115,.42), 0 24px 60px rgba(0,0,0,.7);
+    }
+
+    .crest {
+      width: 112px;
+      margin: 0 auto 0.25rem;
+      line-height: 0;
+    }
+
+    .crest svg { display: block; width: 100%; height: auto; }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 4.2rem);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      color: var(--brass-light);
+      text-shadow: 0 3px 0 #2a180a, 0 0 24px rgba(232, 200, 115, 0.35);
+    }
+
+    .tagline {
+      margin: 0.55rem auto 1.65rem;
+      max-width: 560px;
+      font-size: 1.15rem;
+      color: var(--cream);
+    }
+
+    .download-btn {
+      display: inline-block;
+      padding: 0.95rem 2.4rem;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      color: var(--cream);
+      text-decoration: none;
+      text-shadow: 0 1px 0 #000;
+      background-color: #4b6928;
+      background-image: var(--grain), linear-gradient(180deg, rgba(255,255,255,.16), rgba(0,0,0,.25));
+      border: 2px solid var(--wood-900);
+      border-radius: 7px;
+      box-shadow: inset 0 0 0 1px var(--brass), inset 0 2px 0 rgba(255,255,255,.16), 0 4px 0 var(--wood-900), 0 10px 24px rgba(0,0,0,.45);
+      transition: filter 0.18s ease, transform 0.1s ease, box-shadow 0.18s ease;
+    }
+
+    .download-btn:hover, .download-btn:focus-visible {
+      filter: brightness(1.16);
+      box-shadow: inset 0 0 0 1px var(--brass-light), 0 4px 0 var(--wood-900), 0 0 0 2px var(--brass), 0 0 18px rgba(232,200,115,.45);
+      outline: none;
+    }
+
+    .download-btn:active { transform: translateY(2px); }
+
+    .download-meta {
+      margin: 0.85rem 0 0;
+      font-size: 0.96rem;
+      color: var(--parchment);
+    }
+
+    .download-sub {
+      margin: 0.3rem 0 0;
+      font-size: 0.88rem;
+      color: #cbb994;
+    }
+
+    /* Main container */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .panel {
+      background-color: rgba(38, 24, 15, 0.94);
+      background-image: var(--grain), linear-gradient(180deg, rgba(255,255,255,.04), rgba(0,0,0,.24));
+      border: 3px solid var(--brass-dark);
+      border-radius: 10px;
+      box-shadow: 0 0 0 4px var(--wood-900), inset 0 0 0 1px rgba(232,200,115,.35), 0 16px 40px rgba(0,0,0,.55);
+      padding: 1.5rem 1.75rem 1.75rem;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 400;
+      color: var(--brass-light);
+      text-shadow: 0 2px 0 #1a0f06;
+    }
+
+    .parchment {
+      background-color: var(--parchment-light);
+      background-image: var(--parchment-tex);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      box-shadow: inset 0 0 22px rgba(120, 80, 30, 0.18);
+      padding: 1.15rem 1.35rem;
+    }
+
+    /* Screenshots */
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .shot-card {
+      margin: 0;
+      background-color: var(--wood-800);
+      border: 2px solid var(--brass-dark);
+      border-radius: 7px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shot-link { display: block; line-height: 0; background: #120c07; }
+
+    .shot-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+
+    .shot-link:hover img { transform: scale(1.03); }
+
+    .shot-card figcaption {
+      padding: 0.7rem 0.9rem;
+      font-size: 0.94rem;
+      color: var(--cream);
+      border-top: 1px solid rgba(201, 162, 74, 0.35);
+    }
+
+    .shot-card figcaption strong {
+      font-family: var(--font-display);
+      font-weight: 400;
+      color: var(--brass-light);
+      font-size: 1.05rem;
+    }
+
+    /* What's new */
+    .release-entry + .release-entry {
+      margin-top: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(43, 29, 20, 0.2);
+    }
+
+    .release-entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .release-entry h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .rel-date { font-size: 0.9rem; color: #5c4330; }
+
+    .release-entry ul {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    .release-entry li + li { margin-top: 0.25rem; }
+
+    /* How to install */
+    .install-steps {
+      margin: 0 0 1.25rem;
+      padding-left: 1.35rem;
+      font-size: 1.02rem;
+    }
+
+    .install-steps li + li { margin-top: 0.55rem; }
+
+    .smartscreen-wrap {
+      margin-top: 1rem;
+      padding: 0.9rem;
+      background-color: var(--wood-800);
+      border: 2px solid var(--brass-dark);
+      border-radius: 6px;
+    }
+
+    .smartscreen-caption {
+      margin: 0 0 0.65rem;
+      font-size: 0.92rem;
+      color: var(--parchment);
+      text-align: center;
+    }
+
+    .smartscreen-svg {
+      display: block;
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 1.25rem 3rem;
+      font-size: 0.9rem;
+      color: #c2b08d;
+      text-align: center;
+    }
+
+    footer p { margin: 0.4rem 0; }
+    .req-line { color: var(--parchment); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-card">
+      <div class="crest" aria-hidden="true"><svg viewBox="-12 -6 120 108" xmlns="http://www.w3.org/2000/svg"><g transform="matrix(-1 0 0 1 96 0)"><g transform="translate(48 47) rotate(45)"><path d="M-4 -58L0 -67L4 -58V46H-4Z" fill="#d8dce2" stroke="#2b1d14" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M-1 -58V40" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="-13" y="45" width="26" height="5" rx="2" fill="#e0b13e" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="-2.6" y="50" width="5.2" height="12" rx="0" fill="#74492a" stroke="#2b1d14" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="65" r="4" fill="#e0b13e" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></g></g><g transform="translate(48 47) rotate(45)"><path d="M-4 -58L0 -67L4 -58V46H-4Z" fill="#d8dce2" stroke="#2b1d14" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M-1 -58V40" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="-13" y="45" width="26" height="5" rx="2" fill="#e0b13e" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="-2.6" y="50" width="5.2" height="12" rx="0" fill="#74492a" stroke="#2b1d14" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="65" r="4" fill="#e0b13e" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></g><path d="M48 12L80 21V46Q80 74 48 90Q16 74 16 46V21Z" fill="#e0b13e" stroke="#2b1d14" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 17.4L75.4 25V46Q75.4 71 48 84.8Q20.6 71 20.6 46V25Z" fill="#a5302a" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 19.6L22.8 26.6V46Q22.8 69 48 82Z" fill="#bb4035" /><path d="M29 66V38H33.6V42H38.4V38H42V32H45.4V36H50.6V32H54V38H57.6V42H62.4V38H67V66Z" fill="#e0b13e" stroke="#2b1d14" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M31.4 64V44H35V64Z" fill="#f6d877" /><path d="M43 63.6V38H46V63.6Z" fill="#f6d877" /><path d="M42.6 66V56Q42.6 50 48 50Q53.4 50 53.4 56V66Z" fill="#7a2019" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M35.6 48V53M60.4 48V53" fill="none" stroke="#2b1d14" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 41V44" fill="none" stroke="#2b1d14" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 31V20" fill="none" stroke="#2b1d14" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 31V20" fill="none" stroke="#f6d877" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 20H59L56 23.4L59 27H49Z" fill="#e6dcc2" stroke="#2b1d14" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M25 77L16 74L20 82L15 90L27 90Z" fill="#c4b694" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M71 77L80 74L76 82L81 90L69 90Z" fill="#c4b694" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 73Q48 87 74 73V84Q48 99 22 84Z" fill="#e6dcc2" stroke="#2b1d14" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M25 77Q48 88.6 71 77" fill="none" stroke="#fffaf0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 85.6Q48 91 62 85.6" fill="none" stroke="#6b4a2f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h1>Starkhalt</h1>
+      <p class="tagline">Build a medieval castle and settlement, keep your townsfolk fed and happy, and hold the walls against raiding armies.</p>
+      <a class="download-btn" href="https://github.com/jeeez99/starkhalt-download/releases/latest/download/Starkhalt-Setup.exe">Download for Windows</a>
+      <p class="download-meta">Version 1.1.0 · 26 December 2026 · 147.4 MB</p>
+      <p class="download-sub">Updates itself from the main menu after install · Saves and maps stay safe</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="sec-gallery">
+      <h2 id="sec-gallery">Inside the Realm</h2>
+      <div class="shots-grid">
+        <figure class="shot-card">
+          <a href="screenshots/castle.png" class="shot-link" target="_blank" rel="noopener">
+            <img src="screenshots/castle.png" alt="Starkhalt castle walls and towers in isometric view" loading="lazy" width="1280" height="720">
+          </a>
+          <figcaption><strong>A Castle</strong> — Curtain walls, watchtowers and archers overlooking the keep</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <a href="screenshots/siege.png" class="shot-link" target="_blank" rel="noopener">
+            <img src="screenshots/siege.png" alt="Raiders storming a Starkhalt castle during a siege" loading="lazy" width="1280" height="720">
+          </a>
+          <figcaption><strong>A Siege</strong> — Hold the gatehouse against raiding waves and siege engines</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <a href="screenshots/village.png" class="shot-link" target="_blank" rel="noopener">
+            <img src="screenshots/village.png" alt="Starkhalt medieval village with farms, cottages and roads" loading="lazy" width="1280" height="720">
+          </a>
+          <figcaption><strong>A Village</strong> — Woodcutters, farms, bakeries and cobbled roads feeding your people</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="sec-whats-new">
+      <h2 id="sec-whats-new">What's new</h2>
+      <div class="parchment">
+          <article class="release-entry">
+            <header class="release-entry-head">
+              <h3>Version 1.1.0</h3>
+              <span class="rel-date">26 December 2026</span>
+            </header>
+            <ul>
+            <li>Automatic updates right from the main menu, keeping your saves, maps and settings untouched</li>
+            <li>Redesigned dark oak, brass &amp; parchment interface, plus pressing V to lower tall buildings while building</li>
+            <li>Roads &amp; faster hauling, Foresters replanting felled woods, and tiered housing &amp; workshop upgrades</li>
+            <li>Frontier bandit camps that grow over time, feed raids, and reward raiding parties with loot</li>
+            <li>High-refresh isometric rendering (up to 240 Hz) and spoken Steward warnings</li>
+            </ul>
+          </article>
+          <article class="release-entry">
+            <header class="release-entry-head">
+              <h3>Version 1.0.0</h3>
+              <span class="rel-date">20 October 2026</span>
+            </header>
+            <ul>
+            <li>First standalone Windows desktop release of Starkhalt</li>
+            <li>Full medieval supply chains, rations, taxes, ale, churches, and Popularity system</li>
+            <li>Walls, gatehouses, towers, traps, siege engines, Total War-style formations, and the Great Siege</li>
+            <li>Generated maps, custom Map Editor, and local save slots</li>
+            </ul>
+          </article>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="sec-install">
+      <h2 id="sec-install">How to install</h2>
+      <div class="parchment">
+        <ol class="install-steps">
+          <li><strong>Download and open <code>Starkhalt-Setup.exe</code>.</strong> No administrator password is needed.</li>
+          <li><strong>When Windows shows "Windows protected your PC"</strong>, click <strong>More info</strong>, then click <strong>Run anyway</strong>. (The installer is not signed with a paid certificate yet.)</li>
+          <li><strong>Follow the setup and launch Starkhalt.</strong> From then on, the game checks for newer versions at startup and updates itself in one click — without touching your saves, custom maps, or settings.</li>
+        </ol>
+        <div class="smartscreen-wrap">
+          <p class="smartscreen-caption">Where to click on the first install:</p>
+          <svg class="smartscreen-svg" viewBox="0 0 740 240" role="img" aria-label="Windows SmartScreen prompt showing step 1: click More info, and step 2: click Run anyway" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="ss-shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <!-- Left window: Step 1 (More info) -->
+  <g transform="translate(12, 12)" filter="url(#ss-shadow)">
+    <rect width="330" height="212" rx="6" fill="#0b5ea8" stroke="#083f73" stroke-width="2"/>
+    <text x="20" y="38" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600">Windows protected your PC</text>
+    <text x="20" y="64" fill="#d9ecff" font-family="Segoe UI, Arial, sans-serif" font-size="12">Microsoft Defender SmartScreen prevented an</text>
+    <text x="20" y="81" fill="#d9ecff" font-family="Segoe UI, Arial, sans-serif" font-size="12">unrecognized app from starting.</text>
+    <text x="20" y="114" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-decoration="underline">More info</text>
+    <rect x="13" y="96" width="76" height="27" rx="4" fill="none" stroke="#ffd54f" stroke-width="3"/>
+    <circle cx="106" cy="109" r="12" fill="#ffd54f"/>
+    <text x="106" y="114" text-anchor="middle" fill="#1a110a" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">1</text>
+    <rect x="202" y="164" width="108" height="30" rx="3" fill="#e5e9ee"/>
+    <text x="256" y="183" text-anchor="middle" fill="#1b1b1b" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">Don't run</text>
+  </g>
+  <!-- Arrow -->
+  <path d="M352 118 H384 M375 108 L386 118 L375 128" fill="none" stroke="#e8c873" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right window: Step 2 (Run anyway) -->
+  <g transform="translate(396, 12)" filter="url(#ss-shadow)">
+    <rect width="330" height="212" rx="6" fill="#0b5ea8" stroke="#083f73" stroke-width="2"/>
+    <text x="20" y="38" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600">Windows protected your PC</text>
+    <text x="20" y="66" fill="#d9ecff" font-family="Segoe UI, Arial, sans-serif" font-size="12">App: Starkhalt-Setup.exe</text>
+    <text x="20" y="84" fill="#d9ecff" font-family="Segoe UI, Arial, sans-serif" font-size="12">Publisher: Unknown publisher</text>
+    <rect x="82" y="164" width="110" height="30" rx="3" fill="#ffffff"/>
+    <text x="137" y="183" text-anchor="middle" fill="#0b355c" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Run anyway</text>
+    <rect x="78" y="160" width="118" height="38" rx="5" fill="none" stroke="#ffd54f" stroke-width="3"/>
+    <circle cx="62" cy="179" r="12" fill="#ffd54f"/>
+    <text x="62" y="184" text-anchor="middle" fill="#1a110a" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">2</text>
+    <rect x="204" y="164" width="106" height="30" rx="3" fill="#b7d2eb"/>
+    <text x="257" y="183" text-anchor="middle" fill="#1b1b1b" font-family="Segoe UI, Arial, sans-serif" font-size="12">Don't run</text>
+  </g>
+</svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="req-line">Needs Windows 10 or 11, 64 bit.</p>
+    <p>No cookies, no tracking, nothing loaded from elsewhere.</p>
+    <p>Credits &amp; licences: game code and procedural art under MIT; music generated with Suno (personal/non-commercial); Steward voice generated locally with Kokoro-82M (Apache 2.0); font MedievalSharp under SIL Open Font License 1.1.</p>
+  </footer>
+</body>
+</html>
