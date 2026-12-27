@@ -263,37 +263,60 @@
 
     .release-entry li + li { margin-top: 0.25rem; }
 
-    /* How to install */
-    .install-steps {
-      margin: 0 0 1.25rem;
-      padding-left: 1.35rem;
-      font-size: 1.02rem;
+    /* Intro & Pillars */
+    .intro-lead {
+      margin: 0 0 0.85rem;
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: var(--ink);
     }
 
-    .install-steps li + li { margin-top: 0.55rem; }
+    .intro-lead:last-of-type { margin-bottom: 1.25rem; }
 
-    .smartscreen-wrap {
-      margin-top: 1rem;
-      padding: 0.9rem;
-      background-color: var(--wood-800);
-      border: 2px solid var(--brass-dark);
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    @media (max-width: 780px) {
+      .pillars { grid-template-columns: 1fr; }
+    }
+
+    .pillar {
+      padding: 0.9rem 1rem;
+      background: rgba(58, 36, 22, 0.08);
+      border: 1px solid rgba(138, 106, 42, 0.45);
       border-radius: 6px;
     }
 
-    .smartscreen-caption {
-      margin: 0 0 0.65rem;
-      font-size: 0.92rem;
-      color: var(--parchment);
-      text-align: center;
+    .pillar h3 {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--wood-800);
     }
 
-    .smartscreen-svg {
-      display: block;
-      width: 100%;
-      max-width: 720px;
-      height: auto;
-      margin: 0 auto;
+    .pillar p {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: var(--ink);
     }
+
+    .notes-toggle summary {
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--wood-800);
+      list-style: none;
+    }
+
+    .notes-toggle summary::-webkit-details-marker { display: none; }
+    .notes-toggle summary::before { content: "+ "; color: var(--brass-dark); }
+    .notes-toggle[open] summary::before { content: "− "; }
+    .notes-toggle[open] summary { margin-bottom: 0.85rem; }
 
     /* Footer */
     footer {
@@ -305,6 +328,7 @@
       text-align: center;
     }
 
+    footer a { color: var(--brass-light); }
     footer p { margin: 0.4rem 0; }
     .req-line { color: var(--parchment); font-weight: 700; }
   </style>
@@ -314,14 +338,36 @@
     <div class="hero-card">
       <div class="crest" aria-hidden="true"><svg viewBox="-12 -6 120 108" xmlns="http://www.w3.org/2000/svg"><g transform="matrix(-1 0 0 1 96 0)"><g transform="translate(48 47) rotate(45)"><path d="M-4 -58L0 -67L4 -58V46H-4Z" fill="#d8dce2" stroke="#2b1d14" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M-1 -58V40" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="-13" y="45" width="26" height="5" rx="2" fill="#e0b13e" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="-2.6" y="50" width="5.2" height="12" rx="0" fill="#74492a" stroke="#2b1d14" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="65" r="4" fill="#e0b13e" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></g></g><g transform="translate(48 47) rotate(45)"><path d="M-4 -58L0 -67L4 -58V46H-4Z" fill="#d8dce2" stroke="#2b1d14" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M-1 -58V40" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="-13" y="45" width="26" height="5" rx="2" fill="#e0b13e" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="-2.6" y="50" width="5.2" height="12" rx="0" fill="#74492a" stroke="#2b1d14" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="65" r="4" fill="#e0b13e" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></g><path d="M48 12L80 21V46Q80 74 48 90Q16 74 16 46V21Z" fill="#e0b13e" stroke="#2b1d14" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 17.4L75.4 25V46Q75.4 71 48 84.8Q20.6 71 20.6 46V25Z" fill="#a5302a" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 19.6L22.8 26.6V46Q22.8 69 48 82Z" fill="#bb4035" /><path d="M29 66V38H33.6V42H38.4V38H42V32H45.4V36H50.6V32H54V38H57.6V42H62.4V38H67V66Z" fill="#e0b13e" stroke="#2b1d14" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M31.4 64V44H35V64Z" fill="#f6d877" /><path d="M43 63.6V38H46V63.6Z" fill="#f6d877" /><path d="M42.6 66V56Q42.6 50 48 50Q53.4 50 53.4 56V66Z" fill="#7a2019" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M35.6 48V53M60.4 48V53" fill="none" stroke="#2b1d14" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 41V44" fill="none" stroke="#2b1d14" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 31V20" fill="none" stroke="#2b1d14" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 31V20" fill="none" stroke="#f6d877" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 20H59L56 23.4L59 27H49Z" fill="#e6dcc2" stroke="#2b1d14" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M25 77L16 74L20 82L15 90L27 90Z" fill="#c4b694" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M71 77L80 74L76 82L81 90L69 90Z" fill="#c4b694" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 73Q48 87 74 73V84Q48 99 22 84Z" fill="#e6dcc2" stroke="#2b1d14" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M25 77Q48 88.6 71 77" fill="none" stroke="#fffaf0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 85.6Q48 91 62 85.6" fill="none" stroke="#6b4a2f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <h1>Starkhalt</h1>
-      <p class="tagline">Build a medieval castle and settlement, keep your townsfolk fed and happy, and hold the walls against raiding armies.</p>
+      <p class="tagline">Raise your stone keep, rule a living medieval realm, and hold the walls when the siege horns blow.</p>
       <a class="download-btn" href="https://apps.microsoft.com/detail/9PCNJDFHJQD3" target="_blank" rel="noopener">Get Starkhalt on Microsoft Store</a>
       <p class="download-meta">Version 1.1.2 · 27 December 2026 · 147.4 MB</p>
-      <p class="download-sub">Available on Microsoft Store · Microsoft-signed (no security warnings) · Updates automatically · Saves stay safe</p>
+      <p class="download-sub">Windows 10 &amp; 11 (64-bit) · Offline Single-Player · Automatic Store Updates</p>
     </div>
   </header>
 
   <main>
+    <section class="panel" aria-labelledby="sec-about">
+      <h2 id="sec-about">A Realm Under Siege</h2>
+      <div class="parchment">
+        <p class="intro-lead">Begin with a lone keep on an untamed frontier. Turn timber, stone, and farmland into a thriving medieval settlement where every loaf of bread, barrel of ale, and forged blade is carried by hand from workshop to storehouse.</p>
+        <p class="intro-lead">Balance rations, taxes, and morale to keep your townsfolk loyal—because prosperity draws raiders from the wilds. Raise stone walls, man the towers, and command your garrison when war reaches your gate.</p>
+        <div class="pillars">
+          <div class="pillar">
+            <h3>Build &amp; Rule</h3>
+            <p>Shape a living medieval economy where harvests, workshops, and your people's approval decide the fate of the realm.</p>
+          </div>
+          <div class="pillar">
+            <h3>Fortify the Frontier</h3>
+            <p>Design layered castles with gatehouses, towers, moats, and traps built to break any assault.</p>
+          </div>
+          <div class="pillar">
+            <h3>Command the Defence</h3>
+            <p>Equip soldiers from your own armories, hold the ramparts, and endure escalating raids and the Great Siege.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="panel" aria-labelledby="sec-gallery">
       <h2 id="sec-gallery">Inside the Realm</h2>
       <div class="shots-grid">
@@ -329,26 +375,28 @@
           <a href="screenshots/castle.png" class="shot-link" target="_blank" rel="noopener">
             <img src="screenshots/castle.png" alt="Starkhalt castle walls and towers in isometric view" loading="lazy" width="1280" height="720">
           </a>
-          <figcaption><strong>A Castle</strong> — Curtain walls, watchtowers and archers overlooking the keep</figcaption>
+          <figcaption><strong>Fortress &amp; Ramparts</strong> — High stone walls, towers, and archers commanding the approaches</figcaption>
         </figure>
         <figure class="shot-card">
           <a href="screenshots/siege.png" class="shot-link" target="_blank" rel="noopener">
             <img src="screenshots/siege.png" alt="Raiders storming a Starkhalt castle during a siege" loading="lazy" width="1280" height="720">
           </a>
-          <figcaption><strong>A Siege</strong> — Hold the gatehouse against raiding waves and siege engines</figcaption>
+          <figcaption><strong>Hold the Gate</strong> — When the raid horn sounds, every defender counts</figcaption>
         </figure>
         <figure class="shot-card">
           <a href="screenshots/village.png" class="shot-link" target="_blank" rel="noopener">
             <img src="screenshots/village.png" alt="Starkhalt medieval village with farms, cottages and roads" loading="lazy" width="1280" height="720">
           </a>
-          <figcaption><strong>A Village</strong> — Woodcutters, farms, bakeries and cobbled roads feeding your people</figcaption>
+          <figcaption><strong>A Living Town</strong> — Farms, workshops, and cobbled streets humming with daily life</figcaption>
         </figure>
       </div>
     </section>
 
     <section class="panel" aria-labelledby="sec-whats-new">
-      <h2 id="sec-whats-new">What's new</h2>
+      <h2 id="sec-whats-new">Updates</h2>
       <div class="parchment">
+        <details class="notes-toggle">
+          <summary>Read release notes (Version 1.1.2)</summary>
           <article class="release-entry">
             <header class="release-entry-head">
               <h3>Version 1.1.2</h3>
@@ -387,25 +435,15 @@
             <li>High-refresh isometric rendering (up to 240 Hz) and spoken Steward warnings</li>
             </ul>
           </article>
-      </div>
-    </section>
-
-    <section class="panel" aria-labelledby="sec-install">
-      <h2 id="sec-install">How to install</h2>
-      <div class="parchment">
-        <ol class="install-steps">
-          <li><strong>Get Starkhalt from the Microsoft Store:</strong> Click <strong>Get Starkhalt on Microsoft Store</strong> above to open the official Windows Store listing.</li>
-          <li><strong>Install safely:</strong> The package is signed by Microsoft (zero security warnings), needs no administrator password, and updates itself automatically through the Store.</li>
-          <li><strong>Launch and play:</strong> Your saves, custom maps, and settings stay local on your PC and stay safe across every update.</li>
-        </ol>
+        </details>
       </div>
     </section>
   </main>
 
   <footer>
-    <p class="req-line">Needs Windows 10 or 11, 64 bit.</p>
-    <p>No cookies, no tracking, nothing loaded from elsewhere. · <a href="privacy.html">Privacy Policy &amp; Legal Notice</a></p>
-    <p>&copy; 2026 Starkhalt. All rights reserved. Steward voice synthesized with Kokoro-82M (Apache 2.0); font MedievalSharp under SIL Open Font License 1.1.</p>
+    <p class="req-line">Windows 10 or 11 (64-bit) · Offline Single-Player</p>
+    <p>No cookies, no tracking, no third-party scripts. · <a href="privacy.html">Privacy Policy &amp; Legal Notice</a></p>
+    <p>&copy; 2026 Starkhalt. All rights reserved. Voice synthesis via Kokoro-82M (Apache 2.0); MedievalSharp font (SIL OFL 1.1).</p>
   </footer>
 </body>
 </html>
