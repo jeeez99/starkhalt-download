@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Remove this line when you want search engines to index the page -->
   <meta name="robots" content="noindex, nofollow">
-  <title>Starkhalt — Download for Windows</title>
+  <title>Auctoritas: Dark Ages — Download for Windows</title>
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
   <style>
     @font-face {
@@ -186,11 +186,17 @@
       padding: 1.15rem 1.35rem;
     }
 
-    /* Screenshots */
+    /* Screenshots (2x2 desktop showcase grid, 1 column on narrow screens) */
     .shots-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.15rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 680px) {
+      .shots-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .shot-card {
@@ -328,6 +334,17 @@
       text-align: center;
     }
 
+    .hero-subtitle {
+      display: block;
+      margin-top: 0.2rem;
+      font-size: 0.36em;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      padding-left: 0.32em;
+      text-transform: uppercase;
+      color: #d9ba74;
+    }
+
     footer a { color: var(--brass-light); }
     footer p { margin: 0.4rem 0; }
     .req-line { color: var(--parchment); font-weight: 700; }
@@ -337,10 +354,10 @@
   <header class="hero">
     <div class="hero-card">
       <div class="crest" aria-hidden="true"><svg viewBox="-12 -6 120 108" xmlns="http://www.w3.org/2000/svg"><g transform="matrix(-1 0 0 1 96 0)"><g transform="translate(48 47) rotate(45)"><path d="M-4 -58L0 -67L4 -58V46H-4Z" fill="#d8dce2" stroke="#2b1d14" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M-1 -58V40" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="-13" y="45" width="26" height="5" rx="2" fill="#e0b13e" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="-2.6" y="50" width="5.2" height="12" rx="0" fill="#74492a" stroke="#2b1d14" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="65" r="4" fill="#e0b13e" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></g></g><g transform="translate(48 47) rotate(45)"><path d="M-4 -58L0 -67L4 -58V46H-4Z" fill="#d8dce2" stroke="#2b1d14" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M-1 -58V40" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="-13" y="45" width="26" height="5" rx="2" fill="#e0b13e" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="-2.6" y="50" width="5.2" height="12" rx="0" fill="#74492a" stroke="#2b1d14" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="65" r="4" fill="#e0b13e" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></g><path d="M48 12L80 21V46Q80 74 48 90Q16 74 16 46V21Z" fill="#e0b13e" stroke="#2b1d14" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 17.4L75.4 25V46Q75.4 71 48 84.8Q20.6 71 20.6 46V25Z" fill="#a5302a" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 19.6L22.8 26.6V46Q22.8 69 48 82Z" fill="#bb4035" /><path d="M29 66V38H33.6V42H38.4V38H42V32H45.4V36H50.6V32H54V38H57.6V42H62.4V38H67V66Z" fill="#e0b13e" stroke="#2b1d14" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M31.4 64V44H35V64Z" fill="#f6d877" /><path d="M43 63.6V38H46V63.6Z" fill="#f6d877" /><path d="M42.6 66V56Q42.6 50 48 50Q53.4 50 53.4 56V66Z" fill="#7a2019" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M35.6 48V53M60.4 48V53" fill="none" stroke="#2b1d14" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 41V44" fill="none" stroke="#2b1d14" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 31V20" fill="none" stroke="#2b1d14" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 31V20" fill="none" stroke="#f6d877" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 20H59L56 23.4L59 27H49Z" fill="#e6dcc2" stroke="#2b1d14" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M25 77L16 74L20 82L15 90L27 90Z" fill="#c4b694" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M71 77L80 74L76 82L81 90L69 90Z" fill="#c4b694" stroke="#2b1d14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 73Q48 87 74 73V84Q48 99 22 84Z" fill="#e6dcc2" stroke="#2b1d14" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M25 77Q48 88.6 71 77" fill="none" stroke="#fffaf0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 85.6Q48 91 62 85.6" fill="none" stroke="#6b4a2f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <h1>Starkhalt</h1>
-      <p class="tagline">Raise your stone keep, rule a living medieval realm, and hold the walls when the siege horns blow.</p>
-      <a class="download-btn" href="https://apps.microsoft.com/detail/9PCNJDFHJQD3" target="_blank" rel="noopener">Get Starkhalt on Microsoft Store</a>
-      <p class="download-meta">Version 1.1.2 · 27 December 2026 · 147.4 MB</p>
+      <h1>Auctoritas<span class="hero-subtitle">Dark Ages</span></h1>
+      <p class="tagline">Carve a realm out of the wilds, keep the ale flowing, and dare any raider to knock on your gate.</p>
+      <a class="download-btn" href="https://apps.microsoft.com/detail/9PB28LZXR3V7" target="_blank" rel="noopener">Get Auctoritas: Dark Ages on Microsoft Store</a>
+      <p class="download-meta">Version 0.7.0 · 2 January 2027 · 159.4 MB</p>
       <p class="download-sub">Windows 10 &amp; 11 (64-bit) · Offline Single-Player · Automatic Store Updates</p>
     </div>
   </header>
@@ -349,20 +366,20 @@
     <section class="panel" aria-labelledby="sec-about">
       <h2 id="sec-about">A Realm Under Siege</h2>
       <div class="parchment">
-        <p class="intro-lead">Begin with a lone keep on an untamed frontier. Turn timber, stone, and farmland into a thriving medieval settlement where every loaf of bread, barrel of ale, and forged blade is carried by hand from workshop to storehouse.</p>
-        <p class="intro-lead">Balance rations, taxes, and morale to keep your townsfolk loyal—because prosperity draws raiders from the wilds. Raise stone walls, man the towers, and command your garrison when war reaches your gate.</p>
+        <p class="intro-lead">You begin with a lone timber keep, a handful of restless peasants, and a suspiciously quiet forest. Soon your woodcutters are clearing groves, bakers are hauling warm loaves from oven to granary, and your bailiff is testing just how much gold you can tax before the tavern starts grumbling.</p>
+        <p class="intro-lead">Prosperity travels fast on the frontier—and so do raiding bands. Crown the hills with timber ramparts and watchtowers, forge spears and bows in your own workshops, draw your battle lines right across the mud, and greet the next wave with a sky full of arrows.</p>
         <div class="pillars">
           <div class="pillar">
-            <h3>Build &amp; Rule</h3>
-            <p>Shape a living medieval economy where harvests, workshops, and your people's approval decide the fate of the realm.</p>
+            <h3>Keep Them Fed (Mostly)</h3>
+            <p>Every loaf of bread, jug of ale, and forged blade is carried by hand—balance rations, taxes, and faith to keep your realm loyal.</p>
           </div>
           <div class="pillar">
-            <h3>Fortify the Frontier</h3>
-            <p>Design layered castles with gatehouses, towers, moats, and traps built to break any assault.</p>
+            <h3>Walls Worth Holding</h3>
+            <p>Turn hills and river crossings into timber strongpoints with ramparts, parapets, gatehouses, and towers built to blunt any assault.</p>
           </div>
           <div class="pillar">
-            <h3>Command the Defence</h3>
-            <p>Equip soldiers from your own armories, hold the ramparts, and endure escalating raids and the Great Siege.</p>
+            <h3>Draw the Battle Line</h3>
+            <p>Drag formations straight onto the field, station bowmen on the high ground, and break raiders, battering rams, and catapults at your gate.</p>
           </div>
         </div>
       </div>
@@ -373,21 +390,27 @@
       <div class="shots-grid">
         <figure class="shot-card">
           <a href="screenshots/castle.png" class="shot-link" target="_blank" rel="noopener">
-            <img src="screenshots/castle.png" alt="Starkhalt castle walls and towers in isometric view" loading="lazy" width="1280" height="720">
+            <img src="screenshots/castle.png" alt="Auctoritas: Dark Ages fortified castle, timber ramparts, farms and cobbled streets in isometric view" loading="lazy" width="1920" height="1080">
           </a>
-          <figcaption><strong>Fortress &amp; Ramparts</strong> — High stone walls, towers, and archers commanding the approaches</figcaption>
+          <figcaption><strong>Fortress &amp; Economy</strong> — Timber ramparts, watchtowers, farms, workshops, and a fortified keep commanding the hills</figcaption>
         </figure>
         <figure class="shot-card">
           <a href="screenshots/siege.png" class="shot-link" target="_blank" rel="noopener">
-            <img src="screenshots/siege.png" alt="Raiders storming a Starkhalt castle during a siege" loading="lazy" width="1280" height="720">
+            <img src="screenshots/siege.png" alt="Auctoritas: Dark Ages town and castle gatehouse preparing for a raider army and battering ram marching up the cobblestone road" loading="lazy" width="1920" height="1080">
           </a>
-          <figcaption><strong>Hold the Gate</strong> — When the raid horn sounds, every defender counts</figcaption>
+          <figcaption><strong>Siege at the Gate</strong> — Golden wheat fields, bustling streets, and manned ramparts bracing as raiders and a battering ram march on the gatehouse</figcaption>
         </figure>
         <figure class="shot-card">
-          <a href="screenshots/village.png" class="shot-link" target="_blank" rel="noopener">
-            <img src="screenshots/village.png" alt="Starkhalt medieval village with farms, cottages and roads" loading="lazy" width="1280" height="720">
+          <a href="screenshots/battle_bridge.png" class="shot-link" target="_blank" rel="noopener">
+            <img src="screenshots/battle_bridge.png" alt="Auctoritas: Dark Ages river crossing battle with spearmen on a wooden bridge, archers firing volleys, and cavalry crossing a rocky ford" loading="lazy" width="1920" height="1080">
           </a>
-          <figcaption><strong>A Living Town</strong> — Farms, workshops, and cobbled streets humming with daily life</figcaption>
+          <figcaption><strong>Hold the River Crossing</strong> — Shieldwalls lock the wooden bridge while bowmen loose volleys across the water and knights charge the ford</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <a href="screenshots/battle_raid.png" class="shot-link" target="_blank" rel="noopener">
+            <img src="screenshots/battle_raid.png" alt="Auctoritas: Dark Ages siege raid with a burning dairy farm, catapult, battering ram and attacking raiders" loading="lazy" width="1920" height="1080">
+          </a>
+          <figcaption><strong>Fire &amp; Siege Engines</strong> — Catapults and battering rams roll down the forest road as raiders torch outlying farms</figcaption>
         </figure>
       </div>
     </section>
@@ -396,7 +419,20 @@
       <h2 id="sec-whats-new">Updates</h2>
       <div class="parchment">
         <details class="notes-toggle">
-          <summary>Read release notes (Version 1.1.2)</summary>
+          <summary>Read release notes (Version 0.7.0)</summary>
+          <article class="release-entry">
+            <header class="release-entry-head">
+              <h3>Version 0.7.0</h3>
+              <span class="rel-date">2 January 2027</span>
+            </header>
+            <ul>
+            <li>First Tier 1 Dark Ages release of Auctoritas: Dark Ages with a complete HD 2.5D visual overhaul for buildings, roads, cliffs, rivers, and wildlife</li>
+            <li>Rebuilt timber fortifications with separate battlements (crenellations), flush 2x1 wooden gatehouses, solid watchtowers, stairs, and diagonal wall alignment</li>
+            <li>Added 5-stage progressive HD construction sites with weathered oak scaffolding, stonework footings, and supply piles</li>
+            <li>Reworked 8-way 3D soldiers, mounted knights, dynamic guard formations, ballistic arrow volleys, and 3D battering rams and catapults</li>
+            <li>Added F2 Screenshot Mode, full interactive keybinding reassignment in Settings, elevated troop indicators, and camera-rotated archer range outlines</li>
+            </ul>
+          </article>
           <article class="release-entry">
             <header class="release-entry-head">
               <h3>Version 1.1.2</h3>
@@ -422,19 +458,6 @@
             <li>Added a clickable Lowered Buildings indicator (V), improved keyboard focus &amp; accessibility, and fixed 720p panel clipping</li>
             </ul>
           </article>
-          <article class="release-entry">
-            <header class="release-entry-head">
-              <h3>Version 1.1.0</h3>
-              <span class="rel-date">26 December 2026</span>
-            </header>
-            <ul>
-            <li>Automatic updates right from the main menu, keeping your saves, maps and settings untouched</li>
-            <li>Redesigned dark oak, brass &amp; parchment interface, plus pressing V to lower tall buildings while building</li>
-            <li>Roads &amp; faster hauling, Foresters replanting felled woods, and tiered housing &amp; workshop upgrades</li>
-            <li>Frontier bandit camps that grow over time, feed raids, and reward raiding parties with loot</li>
-            <li>High-refresh isometric rendering (up to 240 Hz) and spoken Steward warnings</li>
-            </ul>
-          </article>
         </details>
       </div>
     </section>
@@ -443,7 +466,7 @@
   <footer>
     <p class="req-line">Windows 10 or 11 (64-bit) · Offline Single-Player</p>
     <p>No cookies, no tracking, no third-party scripts. · <a href="privacy.html">Privacy Policy &amp; Legal Notice</a></p>
-    <p>&copy; 2026 Starkhalt. All rights reserved. Voice synthesis via Kokoro-82M (Apache 2.0); MedievalSharp font (SIL OFL 1.1).</p>
+    <p>&copy; 2026 Auctoritas: Dark Ages. All rights reserved. Voice synthesis via Kokoro-82M (Apache 2.0); MedievalSharp font (SIL OFL 1.1).</p>
   </footer>
 </body>
 </html>
